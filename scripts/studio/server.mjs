@@ -90,10 +90,9 @@ function toSlug(value) {
     .replace(/^-+|-+$/g, "");
 }
 
-// Media folder name for an entry: "stills-isaac" and "moving-jade" keep the
-// folders they already use on R2 ("isaac", "jade").
+// New uploads for a work go to work/<slug>/ on R2, whatever older folder its existing media uses.
 function mediaFolder(slug) {
-  return toSlug(slug).replace(/^(stills|moving)-/, "") || "untitled";
+  return toSlug(slug) || "untitled";
 }
 
 function cleanEntry(input) {
@@ -107,7 +106,7 @@ function cleanEntry(input) {
   if (!coverImage) throw new Error("Add a cover image before saving");
 
   const images = (input.images ?? []).filter(Boolean);
-  const videos = (input.videos ?? [])
+  const videos = (input.videos ?? []).slice(0, 1)
     .map((video) => {
       const clean = {};
       for (const key of ["title", "previewUrl", "fullVideoUrl", "streamUrl", "posterImage"]) {
@@ -126,7 +125,7 @@ function cleanEntry(input) {
     title,
     slug: input.slug,
     year,
-    category: videos.length > 0 ? "moving-image" : "stills",
+    category: input.category,
     sortOrder,
     coverImage,
     client: String(input.client ?? "").trim() || undefined,
@@ -150,12 +149,15 @@ async function saveEntry(input) {
     if (!existing) throw new Error(`${file} no longer exists`);
     body = existing.body ?? "";
     input.slug = existing.data.slug;
+    // Older entries carry a stills / moving-image category; leave it as it was.
+    input.category = existing.data.category;
   } else {
     const base = toSlug(input.title);
     if (!base) throw new Error("Title is required");
     let slug = base;
     for (let n = 2; entries.some((entry) => entry.data.slug === slug || entry.file === `${slug}.md`); n += 1) slug = `${base}-${n}`;
     input.slug = slug;
+    input.category = undefined;
     file = `${slug}.md`;
   }
 
@@ -246,7 +248,7 @@ function baseName(fileName) {
 async function processImage(source, folder, originalName, kind) {
   const suffix = randomBytes(3).toString("hex");
   const name = kind === "cover" ? `cover-${suffix}.jpg` : `${baseName(originalName)}-${suffix}.jpg`;
-  const key = kind === "cover" ? `stills/${folder}/${name}` : `stills/${folder}/proxies/${name}`;
+  const key = `work/${folder}/${name}`;
   const output = path.join(CACHE_DIR, "media", key);
   await fs.mkdir(path.dirname(output), { recursive: true });
   await sharp(source)
@@ -260,8 +262,8 @@ async function processImage(source, folder, originalName, kind) {
 async function processVideo(source, folder, originalName) {
   if (!ffmpegPath) throw new Error("ffmpeg-static is missing. Run `npm install` first.");
   const name = `${baseName(originalName)}-${randomBytes(3).toString("hex")}`;
-  const videoKey = `moving-images/${folder}/proxies/${name}.mp4`;
-  const posterKey = `moving-images/${folder}/proxies/${name}-poster.jpg`;
+  const videoKey = `work/${folder}/${name}.mp4`;
+  const posterKey = `work/${folder}/${name}-poster.jpg`;
   const videoOut = path.join(CACHE_DIR, "media", videoKey);
   const posterOut = path.join(CACHE_DIR, "media", posterKey);
   await fs.mkdir(path.dirname(videoOut), { recursive: true });

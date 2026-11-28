@@ -76,6 +76,7 @@
   .drop { border: 1px dashed var(--muted); padding: 22px; text-align: center; color: var(--muted); margin-top: 12px; cursor: pointer; }
   .drop.over { border-color: var(--text); color: var(--text); background: var(--soft); }
   .drop input { display: none; }
+  .drop[hidden] { display: none; }
 
   .video-row { display: grid; grid-template-columns: 200px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
   .video-row video { width: 200px; aspect-ratio: 16 / 9; object-fit: cover; background: var(--soft); display: block; }
@@ -171,7 +172,7 @@
         <img src="${esc(preview(entry.data.coverImage))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
         <button class="open" data-open="${esc(entry.file)}">
           <div class="name">${esc(entry.data.title)}</div>
-          <div class="meta">${entry.error ? `Can't read: ${esc(entry.error)}` : `${esc(entry.data.year)} · ${(entry.data.videos?.length ? "video" : `${entry.data.images?.length ?? 0} images`)}`}</div>
+          <div class="meta">${entry.error ? `Can't read: ${esc(entry.error)}` : [esc(entry.data.year), entry.data.videos?.length ? "video" : "", entry.data.images?.length ? `${entry.data.images.length} images` : ""].filter(Boolean).join(" · ")}</div>
         </button>
         <div class="order">
           <button data-move="${index}" data-dir="-1" aria-label="Move ${esc(entry.data.title)} up" ${index === 0 ? "disabled" : ""}>▲</button>
@@ -326,7 +327,8 @@
         Drop images here, or click to choose. They're resized to 1600px and uploaded.
       </label>
 
-      <h3>Videos (${d.videos.length})</h3>
+      <h3>Video</h3>
+      <p class="hint">A work can have one video (shown at the top of its page) as well as images.</p>
       <div id="video-list">
         ${d.videos.map((video, index) => `
           <div class="video-row">
@@ -344,8 +346,8 @@
           </div>`).join("")}
         <div id="video-pending"></div>
       </div>
-      <label class="drop" id="video-drop">
-        <input type="file" accept="video/*" multiple id="video-input">
+      <label class="drop" id="video-drop" ${d.videos.length ? "hidden" : ""}>
+        <input type="file" accept="video/*" id="video-input">
         Drop a video here, or click to choose. It's compressed to 1280px MP4 and uploaded.
       </label>
 
@@ -416,7 +418,7 @@
     grid.addEventListener("dragend", () => { dragIndex = null; grid.querySelectorAll(".dragging, .drop-target").forEach((el) => el.classList.remove("dragging", "drop-target")); });
 
     wireDrop($("#image-drop"), $("#image-input"), (files) => uploadMany(files, "image"));
-    wireDrop($("#video-drop"), $("#video-input"), (files) => uploadMany(files, "video"));
+    wireDrop($("#video-drop"), $("#video-input"), (files) => uploadMany(files.slice(0, 1), "video"));
     $("#cover-input").addEventListener("change", (event) => event.target.files[0] && uploadMany([event.target.files[0]], "cover"));
     editor.querySelectorAll("[data-video-full], [data-video-preview]").forEach((input) => input.addEventListener("change", async () => {
       const file = input.files[0];
@@ -536,7 +538,7 @@
     for (const result of results.filter(Boolean)) {
       if (kind === "cover") d.coverImage = result.url;
       else if (kind === "image") d.images.push(result.url);
-      else d.videos.push({ previewUrl: result.url, fullVideoUrl: result.url, posterImage: result.posterImage });
+      else d.videos = [{ previewUrl: result.url, fullVideoUrl: result.url, posterImage: result.posterImage }];
       if (!d.coverImage) d.coverImage = kind === "video" ? result.posterImage : result.url;
     }
     if (results.some(Boolean)) {

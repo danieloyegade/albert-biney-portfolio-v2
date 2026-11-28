@@ -4,7 +4,7 @@ import { glob } from "astro/loaders";
 const mediaUrl = z
   .string()
   .url()
-  .regex(/^https:\/\/media\.albertbiney\.com\/(stills|moving-images)\//);
+  .regex(/^https:\/\/media\.albertbiney\.com\/(work|stills|moving-images)\//);
 
 const projects = defineCollection({
   loader: glob({
@@ -15,7 +15,8 @@ const projects = defineCollection({
     title: z.string(),
     slug: z.string(),
     year: z.string(),
-    category: z.enum(["stills", "moving-image"]),
+    // Legacy field from the old Stills / Moving Images split; everything is Work now.
+    category: z.enum(["stills", "moving-image"]).optional(),
     sortOrder: z.number(),
     coverImage: mediaUrl,
     client: z.string().optional(),
