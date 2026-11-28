@@ -159,7 +159,6 @@ function createContent({ projectName, title, year, sortOrder, proxyNames }) {
 title: "${title}"
 slug: "stills-${projectName}"
 year: "${year}"
-category: "stills"
 sortOrder: ${sortOrder}
 
 coverImage: "/images/stills/${projectName}/cover.jpg"

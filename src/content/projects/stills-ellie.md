@@ -2,7 +2,6 @@
 title: "Ellie"
 slug: "stills-ellie"
 year: "2024"
-category: "stills"
 sortOrder: 3
 
 coverImage: "https://media.albertbiney.com/stills/ellie/cover.jpg"

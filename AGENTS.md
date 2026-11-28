@@ -57,7 +57,7 @@ Use Astro content collections for project data. Project content belongs in Markd
 
 Do not hard-code project lists directly in page components when they can be derived from content collections.
 
-Project data should include route-friendly slugs, titles, year, category, sort order, cover media, image/video URLs, SEO metadata where available, and optional client/credits. Optional fields must not render empty labels.
+Project data should include route-friendly slugs, titles, year, sort order, cover media, image/video URLs, SEO metadata where available, and optional client/credits. Optional fields must not render empty labels.
 
 Use `sortOrder` to control project sequencing and homepage rhythm. Lower numbers appear earlier.
 

@@ -72,7 +72,6 @@ npm run create-stills-project -- seren --title "Seren" --year 2026 --sort-order 
 title: "Project Title"
 slug: "stills-project-name"
 year: "2026"
-category: "stills"
 sortOrder: 3
 
 coverImage: "/images/stills/project-name/cover.jpg"

@@ -15,7 +15,6 @@ const projects = defineCollection({
     title: z.string(),
     slug: z.string(),
     year: z.string(),
-    category: z.enum(["stills", "moving-image"]),
     sortOrder: z.number(),
     coverImage: mediaUrl,
     client: z.string().optional(),

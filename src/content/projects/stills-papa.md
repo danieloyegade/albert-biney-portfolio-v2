@@ -2,7 +2,6 @@
 title: "Papa"
 slug: "stills-papa"
 year: "2024"
-category: "stills"
 sortOrder: 1
 
 coverImage: "https://media.albertbiney.com/stills/papa/cover.jpg"

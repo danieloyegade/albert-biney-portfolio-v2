@@ -2,7 +2,6 @@
 title: "ChiChi"
 slug: "stills-chichi"
 year: "2026"
-category: "stills"
 sortOrder: 2.51
 
 coverImage: "https://media.albertbiney.com/stills/chichi/cover.jpg"

@@ -2,7 +2,6 @@
 title: "Jade"
 slug: "moving-jade"
 year: "2024"
-category: "moving-image"
 sortOrder: 1
 
 coverImage: "https://media.albertbiney.com/moving-images/jade/proxies/cover.jpg"

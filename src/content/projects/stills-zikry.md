@@ -2,7 +2,6 @@
 title: "Zikry"
 slug: "stills-zikry"
 year: "2025"
-category: "stills"
 sortOrder: 4
 
 coverImage: "https://media.albertbiney.com/stills/zikry/cover.jpg"
