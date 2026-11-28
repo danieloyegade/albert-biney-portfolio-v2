@@ -26,8 +26,6 @@ The studio shows a warning in the sidebar if wrangler is not signed in.
 - **Order**: drag works in the sidebar or use the arrows. This rewrites only the `sortOrder` line of each entry.
 - **Remove work** deletes the entry file. Tick the box to also delete its media from R2 (media still used by another entry is kept).
 
-Entries with videos get `category: "moving-image"`, others `category: "stills"`, so they validate against the current schema.
-
 ## Publishing
 
 The studio never commits or deploys. Review the changes with `git status`, then commit and push to `main` as usual. Uploaded media is live on `media.albertbiney.com` immediately, but the site only changes once the entry is pushed.

@@ -38,7 +38,7 @@ const IMAGE_QUALITY = 82;
 const VIDEO_EDGE = 1280;
 const IMAGE_EXTENSIONS = new Set([".avif", ".jpeg", ".jpg", ".png", ".webp", ".tif", ".tiff", ".heic"]);
 const VIDEO_EXTENSIONS = new Set([".m4v", ".mov", ".mp4", ".webm"]);
-const FIELD_ORDER = ["title", "slug", "year", "category", "sortOrder", "coverImage", "client", "credits", "images", "videos", "seo"];
+const FIELD_ORDER = ["title", "slug", "year", "sortOrder", "coverImage", "client", "credits", "images", "videos", "seo"];
 
 // ---------- content entries ----------
 
@@ -126,7 +126,6 @@ function cleanEntry(input) {
     title,
     slug: input.slug,
     year,
-    category: videos.length > 0 ? "moving-image" : "stills",
     sortOrder,
     coverImage,
     client: String(input.client ?? "").trim() || undefined,
