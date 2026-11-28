@@ -31,6 +31,9 @@ const isInfo = currentPath === "/info";
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
 
+    <!-- Invisible copy of the name: reserves the pinned sidebar's space (its width on desktop, its height on phones). -->
+    <div class="site-sidebar-spacer" aria-hidden="true"><span class="site-name">ALBERT BINEY</span></div>
+
     <aside class="site-sidebar" aria-label="Site navigation">
       <a href="/" class="site-name" aria-current={isWork ? "page" : undefined}>ALBERT BINEY</a>
 

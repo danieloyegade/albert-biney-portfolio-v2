@@ -101,25 +101,35 @@ video {
   transform: translateY(0);
 }
 
-.site-sidebar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  align-self: start;
+.site-sidebar,
+.site-sidebar-spacer {
   display: flex;
   flex-direction: column;
-  height: 100svh;
   /* Twice the left space between the name and the page content. */
   padding: var(--sidebar-spacing-y) calc(var(--sidebar-spacing-x) * 2) var(--sidebar-spacing-y) var(--sidebar-spacing-x);
-  overflow-y: auto;
-  background: var(--sidebar-background);
-  color: var(--sidebar-text);
   letter-spacing: var(--type-letter-spaced);
   line-height: var(--sidebar-line-height);
   text-transform: uppercase;
 }
 
-.site-sidebar .site-name {
+/* Pinned: the name stays top left and INFO bottom left while the page scrolls. */
+.site-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  overflow-y: auto;
+  background: var(--sidebar-background);
+  color: var(--sidebar-text);
+}
+
+.site-sidebar-spacer {
+  visibility: hidden;
+}
+
+.site-sidebar .site-name,
+.site-sidebar-spacer .site-name {
   color: var(--sidebar-text);
   font-size: var(--sidebar-identity-size);
   font-weight: 500;
@@ -161,11 +171,15 @@ video {
     display: block;
   }
 
-  .site-sidebar {
-    position: relative;
+  .site-sidebar,
+  .site-sidebar-spacer {
     padding-right: var(--sidebar-spacing-x);
-    height: auto;
-    min-height: 0;
+  }
+
+  /* On phones the name and INFO share one bar pinned to the top. */
+  .site-sidebar {
+    right: 0;
+    bottom: auto;
     flex-direction: row;
     align-items: baseline;
     justify-content: space-between;
