@@ -7,7 +7,6 @@ Use this template when adding a stills project to `src/content/projects/`.
 title: "Example Project"
 slug: "example-project"
 year: "2026"
-category: "stills"
 sortOrder: 1
 
 coverImage: "/images/stills/example-project/cover.jpg"

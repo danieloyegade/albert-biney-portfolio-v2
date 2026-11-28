@@ -2,7 +2,6 @@
 title: "Oly"
 slug: "stills-oly"
 year: "2026"
-category: "stills"
 sortOrder: 2.56
 
 coverImage: "https://media.albertbiney.com/stills/oly/cover.jpg"

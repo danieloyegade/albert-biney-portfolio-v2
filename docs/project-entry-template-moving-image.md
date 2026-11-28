@@ -54,7 +54,6 @@ npm run create-moving-project -- [project-name] --title "Project Title" --year 2
 title: "Example Film"
 slug: "moving-example-film"
 year: "2026"
-category: "moving-image"
 sortOrder: 1
 
 coverImage: "/moving/example-film/proxies/cover.jpg"
@@ -82,10 +81,10 @@ Optional project notes can go here.
 The `slug` field controls the public route.
 
 ```text
-/moving-images/moving-example-film
+/work/moving-example-film
 ```
 
-The moving-image index at `/moving-images` will include the project automatically because it reads from the content collection.
+The WORK index at `/` will include the project automatically because it reads from the content collection.
 
 ## Instructions
 

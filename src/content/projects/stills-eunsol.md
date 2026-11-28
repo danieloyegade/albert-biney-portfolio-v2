@@ -2,7 +2,6 @@
 title: "Eunsol"
 slug: "stills-eunsol"
 year: "2025"
-category: "stills"
 sortOrder: 10
 
 coverImage: "https://media.albertbiney.com/stills/eunsol/cover.jpg"

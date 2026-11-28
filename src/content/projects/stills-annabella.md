@@ -2,7 +2,6 @@
 title: "Annabella"
 slug: "stills-annabella"
 year: "2025"
-category: "stills"
 sortOrder: 9
 
 coverImage: "https://media.albertbiney.com/stills/annabella/cover.jpg"

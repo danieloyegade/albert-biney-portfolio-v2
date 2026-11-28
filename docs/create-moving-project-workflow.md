@@ -2,7 +2,7 @@
 
 Use this workflow when adding a moving-image project.
 
-This is not the same as the stills project workflow. Moving-image projects use a different content category and route.
+This is not the same as the stills project workflow. Moving-image projects use their own media folders and proxy settings, but appear in WORK at `/work/[slug]` like every other project.
 
 ## Folder Structure
 
@@ -60,7 +60,6 @@ Example:
 title: "Project Title"
 slug: "moving-project-name"
 year: "2026"
-category: "moving-image"
 sortOrder: 1
 
 coverImage: "/moving/project-name/proxies/cover.jpg"
@@ -87,20 +86,19 @@ Project Title.
 This content file creates:
 
 ```text
-/moving-images/moving-project-name
+/work/moving-project-name
 ```
 
-The moving-image index at:
+The WORK index at:
 
 ```text
-/moving-images
+/
 ```
 
 will include the project automatically because it reads from the content collection.
 
 ## Notes
 
-- Use `category: "moving-image"`.
 - Use a `moving-` slug prefix, for example `moving-after-hours`.
 - Keep file names lowercase and predictable.
 - Use `cover.jpg` as the poster/thumbnail unless there is a specific reason to use a separate `thumbnail.jpg`.
@@ -120,6 +118,6 @@ npm run build
 Then check:
 
 ```text
-/moving-images
-/moving-images/moving-[project-name]
+/
+/work/moving-[project-name]
 ```

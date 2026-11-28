@@ -2,7 +2,6 @@
 title: "Xavier"
 slug: "stills-xavier"
 year: "2026"
-category: "stills"
 sortOrder: 2.57
 
 coverImage: "https://media.albertbiney.com/stills/xavier/cover.jpg"

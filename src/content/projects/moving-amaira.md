@@ -2,7 +2,6 @@
 title: "Amaira"
 slug: "moving-amaira"
 year: "2024"
-category: "moving-image"
 sortOrder: 3
 
 coverImage: "https://media.albertbiney.com/moving-images/amaira/proxies/cover.jpg"

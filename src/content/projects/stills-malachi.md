@@ -2,7 +2,6 @@
 title: "Malachi"
 slug: "stills-malachi"
 year: "2026"
-category: "stills"
 sortOrder: 2.53
 
 coverImage: "https://media.albertbiney.com/stills/malachi/cover.jpg"

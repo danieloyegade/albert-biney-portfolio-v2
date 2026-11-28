@@ -2,7 +2,6 @@
 title: "Kunle"
 slug: "stills-kunle"
 year: "2026"
-category: "stills"
 sortOrder: 14
 
 coverImage: "https://media.albertbiney.com/stills/kunle/cover.jpg"

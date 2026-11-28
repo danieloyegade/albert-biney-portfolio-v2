@@ -2,7 +2,6 @@
 title: "Kiara"
 slug: "stills-kiara"
 year: "2026"
-category: "stills"
 sortOrder: 2.52
 
 coverImage: "https://media.albertbiney.com/stills/kiara/cover.jpg"
