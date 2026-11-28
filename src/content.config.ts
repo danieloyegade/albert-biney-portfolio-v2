@@ -15,8 +15,6 @@ const projects = defineCollection({
     title: z.string(),
     slug: z.string(),
     year: z.string(),
-    // Legacy field from the old Stills / Moving Images split; everything is Work now.
-    category: z.enum(["stills", "moving-image"]).optional(),
     sortOrder: z.number(),
     coverImage: mediaUrl,
     client: z.string().optional(),

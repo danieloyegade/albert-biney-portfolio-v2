@@ -30,7 +30,7 @@ Everything on the site is Work: there are no stills or moving-image categories t
 
 Every entry, stills or video, appears on the WORK homepage in the Studio order and gets a page at `/work/<slug>`. Removing an entry removes it from the site.
 
-New entries have no `category`; the field is now optional in the schema. Older entries keep theirs untouched, and their existing media stays where it is under `stills/` and `moving-images/`.
+Entries have no category field. Existing media stays where it already is on R2 (`stills/` and `moving-images/`).
 
 ## Publishing
 

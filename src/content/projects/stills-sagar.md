@@ -2,7 +2,6 @@
 title: "Sagar"
 slug: "stills-sagar"
 year: "2026"
-category: "stills"
 sortOrder: 2.55
 
 coverImage: "https://media.albertbiney.com/stills/sagar/cover.jpg"

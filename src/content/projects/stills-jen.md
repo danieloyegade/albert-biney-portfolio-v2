@@ -2,7 +2,6 @@
 title: "Jen"
 slug: "stills-jen"
 year: "2023"
-category: "stills"
 sortOrder: 6
 
 coverImage: "https://media.albertbiney.com/stills/jen/cover.jpg"

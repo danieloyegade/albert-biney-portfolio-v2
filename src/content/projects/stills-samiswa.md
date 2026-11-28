@@ -2,7 +2,6 @@
 title: "Samiswa"
 slug: "stills-samiswa"
 year: "2026"
-category: "stills"
 sortOrder: 8
 
 coverImage: "https://media.albertbiney.com/stills/samiswa/cover.jpg"

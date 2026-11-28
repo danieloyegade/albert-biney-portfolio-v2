@@ -22,8 +22,6 @@ export type Project = {
   slug: string;
   year: string;
 
-  category?: "stills" | "moving-image";
-
   sortOrder: number;
 
   coverImage: string;

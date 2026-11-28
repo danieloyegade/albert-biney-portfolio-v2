@@ -38,7 +38,7 @@ const IMAGE_QUALITY = 82;
 const VIDEO_EDGE = 1280;
 const IMAGE_EXTENSIONS = new Set([".avif", ".jpeg", ".jpg", ".png", ".webp", ".tif", ".tiff", ".heic"]);
 const VIDEO_EXTENSIONS = new Set([".m4v", ".mov", ".mp4", ".webm"]);
-const FIELD_ORDER = ["title", "slug", "year", "category", "sortOrder", "coverImage", "client", "credits", "images", "videos", "seo"];
+const FIELD_ORDER = ["title", "slug", "year", "sortOrder", "coverImage", "client", "credits", "images", "videos", "seo"];
 
 // ---------- content entries ----------
 
@@ -125,7 +125,6 @@ function cleanEntry(input) {
     title,
     slug: input.slug,
     year,
-    category: input.category,
     sortOrder,
     coverImage,
     client: String(input.client ?? "").trim() || undefined,
@@ -149,20 +148,17 @@ async function saveEntry(input) {
     if (!existing) throw new Error(`${file} no longer exists`);
     body = existing.body ?? "";
     input.slug = existing.data.slug;
-    // Older entries carry a stills / moving-image category; leave it as it was.
-    input.category = existing.data.category;
   } else {
     const base = toSlug(input.title);
     if (!base) throw new Error("Title is required");
     let slug = base;
     for (let n = 2; entries.some((entry) => entry.data.slug === slug || entry.file === `${slug}.md`); n += 1) slug = `${base}-${n}`;
     input.slug = slug;
-    input.category = undefined;
     file = `${slug}.md`;
   }
 
   // Keep any frontmatter fields the studio does not edit.
-  const known = new Set(FIELD_ORDER);
+  const known = new Set([...FIELD_ORDER, "category"]);
   input.extra = Object.fromEntries(Object.entries(existing?.data ?? {}).filter(([key]) => !known.has(key)));
   const data = cleanEntry(input);
   if (!body.trim()) body = String(input.description ?? "").trim() || `${data.title}.`;

@@ -2,7 +2,6 @@
 title: "Isaac"
 slug: "stills-isaac"
 year: "2025"
-category: "stills"
 sortOrder: 5
 
 coverImage: "https://media.albertbiney.com/stills/isaac/cover.jpg"

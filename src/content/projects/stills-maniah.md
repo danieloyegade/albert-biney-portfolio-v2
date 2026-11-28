@@ -2,7 +2,6 @@
 title: "Maniah"
 slug: "stills-maniah"
 year: "2026"
-category: "stills"
 sortOrder: 2.54
 
 coverImage: "https://media.albertbiney.com/stills/maniah/cover.jpg"

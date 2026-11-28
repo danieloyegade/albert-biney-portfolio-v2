@@ -2,7 +2,6 @@
 title: "Wyn"
 slug: "stills-wyn"
 year: "2025"
-category: "stills"
 sortOrder: 13
 
 coverImage: "https://media.albertbiney.com/stills/wyn/cover.jpg"

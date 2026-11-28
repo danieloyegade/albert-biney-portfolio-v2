@@ -285,7 +285,6 @@ function createContent({
 title: "${title}"
 slug: "moving-${projectName}"
 year: "${year}"
-category: "moving-image"
 sortOrder: ${sortOrder}
 
 coverImage: "/moving/${projectName}/proxies/cover.jpg"
