@@ -26,6 +26,8 @@ The studio shows a warning in the sidebar if wrangler is not signed in.
 - **Order**: drag works in the sidebar or use the arrows. This rewrites only the `sortOrder` line of each entry.
 - **Remove work** deletes the entry file. Tick the box to also delete its media from R2 (media still used by another entry is kept).
 
+Every entry, stills or video, appears on the WORK homepage in the Studio order and gets a page at `/work/<slug>`. Removing an entry removes it from the site.
+
 Entries with videos get `category: "moving-image"`, others `category: "stills"`, so they validate against the current schema.
 
 ## Publishing
